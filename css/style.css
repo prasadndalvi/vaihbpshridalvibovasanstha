@@ -16,6 +16,17 @@ a { color: inherit; text-decoration: none; }
 /* Top bar */
 .topbar { background: var(--maroon); color: #fbe9d6; font-size: .9rem; }
 .topbar-inner { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 6px 0; }
+.devotional-ticker { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; }
+.devotional-ticker-track { display: flex; width: max-content; animation: devotional-ticker-scroll 30s linear infinite; }
+.devotional-ticker-group { display: flex; min-width: 100vw; flex: 0 0 auto; gap: 2rem; padding-right: 2rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@keyframes devotional-ticker-scroll {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .devotional-ticker-track { animation: none; }
+}
 .cart { font-weight: 600; }
 
 /* Header */
