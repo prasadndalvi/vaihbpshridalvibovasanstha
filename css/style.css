@@ -88,6 +88,10 @@ h3 { color: var(--saffron-dark); margin-bottom: 6px; }
 .lineage-chart { display: block; width: min(100%, 752px); height: auto; margin: 24px auto 0; }
 
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0; }
+.pdf-viewer { margin: 24px 0; }
+.pdf-viewer iframe { display: block; width: 100%; height: 720px; border: 1px solid #ddd; border-radius: 10px; background: #fff; }
+.pdf-fallback { margin: 8px 0 0; text-align: center; }
+.pdf-fallback a { color: var(--saffron-dark); font-weight: 600; }
 .gallery-carousel { display: flex; align-items: center; gap: 12px; margin: 24px 0; }
 .gallery-viewport { min-width: 0; overflow: hidden; flex: 1; }
 .gallery-track { display: flex; gap: 20px; transition: transform .35s ease; }
@@ -187,4 +191,5 @@ blockquote { font-family: "Tiro Devanagari Marathi", serif; font-size: clamp(1.2
 }
 @media (max-width: 520px) {
   .annual-events { grid-template-columns: 1fr; }
+  .pdf-viewer iframe { height: 520px; }
 }
