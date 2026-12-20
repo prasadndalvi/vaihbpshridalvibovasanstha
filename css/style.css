@@ -85,6 +85,7 @@ h3 { color: var(--saffron-dark); margin-bottom: 6px; }
 .tree-branch { position: relative; display: flex; flex-direction: column; align-items: center; }
 .tree-branch::before { position: absolute; top: -26px; left: 50%; width: 2px; height: 26px; background: #398b00; content: ""; }
 .tree-branch .node { width: 100%; }
+.lineage-chart { display: block; width: min(100%, 752px); height: auto; margin: 24px auto 0; }
 
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0; }
 .gallery-carousel { display: flex; align-items: center; gap: 12px; margin: 24px 0; }
@@ -101,6 +102,8 @@ h3 { color: var(--saffron-dark); margin-bottom: 6px; }
 .lightbox-close { position: absolute; top: 8px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; color: var(--maroon); font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
 .card { background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 4px 16px rgba(107,29,29,.08); border-top: 4px solid var(--saffron); text-align: center; }
 .timings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 24px 0; }
+.annual-events-card { grid-column: 1 / -1; text-align: left; }
+.annual-events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; padding-left: 1.25rem; text-align: left; }
 .link { color: var(--saffron-dark); font-weight: 600; }
 
 .quote-block { background: var(--maroon); color: #fff; padding: 50px 0; text-align: center; }
@@ -175,9 +178,13 @@ blockquote { font-family: "Tiro Devanagari Marathi", serif; font-size: clamp(1.2
   .grid3 { grid-template-columns: 1fr; }
   .tree-branches { gap: 12px; }
   .tree-branch .node { min-height: 72px; padding-inline: 8px; font-size: .92rem; }
+  .annual-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-carousel { gap: 6px; }
   .gallery-track { gap: 8px; }
   .gallery-item { flex-basis: calc((100% - 16px) / 3); }
   .gallery-control { width: 32px; height: 32px; font-size: 1.4rem; }
   .timings { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .annual-events { grid-template-columns: 1fr; }
 }
