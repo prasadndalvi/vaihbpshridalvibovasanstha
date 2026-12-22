@@ -151,18 +151,23 @@ blockquote { font-family: "Tiro Devanagari Marathi", serif; font-size: clamp(1.2
   color: var(--muted);
   font-size: .95rem;
 }
-.payment-qr-placeholder {
-  display: grid;
-  place-items: center;
-  width: 140px;
-  aspect-ratio: 1;
+.payment-qr-image {
+  width: 180px;
+  height: auto;
   flex: 0 0 auto;
-  border: 2px dashed #d8c4ad;
+  border: 1px solid #d8c4ad;
   border-radius: 8px;
   background: #fff;
-  color: var(--muted);
-  text-align: center;
-  padding: 12px;
+  object-fit: contain;
+}
+.payment-qr-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-right: 4px solid var(--saffron);
+  border-radius: 6px;
+  background: #fff1dc;
+  color: var(--maroon);
+  line-height: 1.6;
 }
 
 /* Footer */
@@ -185,7 +190,7 @@ blockquote { font-family: "Tiro Devanagari Marathi", serif; font-size: clamp(1.2
   .nav a { width: 100%; padding: 10px 0; }
   .intro, .two-col { grid-template-columns: 1fr; }
   .contact-map iframe { height: 200px; }
-  .payment-qr { align-items: flex-start; }
+  .payment-qr { align-items: flex-start; flex-direction: column; }
   .bank-detail { grid-template-columns: 1fr; gap: 2px; }
   .grid3 { grid-template-columns: 1fr; }
   .tree-branches { gap: 12px; }
