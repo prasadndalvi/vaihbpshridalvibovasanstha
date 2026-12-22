@@ -63,7 +63,17 @@ const galleryNext = document.querySelector('.gallery-next');
 const galleryLightbox = document.querySelector('.gallery-lightbox');
 const lightboxImage = galleryLightbox.querySelector('.lightbox-image');
 const lightboxClose = galleryLightbox.querySelector('.lightbox-close');
+const lightboxPrevious = galleryLightbox.querySelector('.lightbox-previous');
+const lightboxNext = galleryLightbox.querySelector('.lightbox-next');
 let galleryIndex = 0;
+let lightboxIndex = 0;
+
+function showLightboxImage(index) {
+  lightboxIndex = (index + galleryItems.length) % galleryItems.length;
+  const image = galleryItems[lightboxIndex].querySelector('img');
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+}
 
 function updateGallery() {
   const gap = parseFloat(getComputedStyle(galleryTrack).gap);
@@ -85,16 +95,20 @@ galleryNext.addEventListener('click', () => {
   updateGallery();
 });
 
-galleryItems.forEach((item) => {
+galleryItems.forEach((item, index) => {
   item.addEventListener('click', () => {
-    const image = item.querySelector('img');
-    lightboxImage.src = image.src;
-    lightboxImage.alt = image.alt;
+    showLightboxImage(index);
     galleryLightbox.showModal();
   });
 });
 
+lightboxPrevious.addEventListener('click', () => showLightboxImage(lightboxIndex - 1));
+lightboxNext.addEventListener('click', () => showLightboxImage(lightboxIndex + 1));
 lightboxClose.addEventListener('click', () => galleryLightbox.close());
+galleryLightbox.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') showLightboxImage(lightboxIndex - 1);
+  if (event.key === 'ArrowRight') showLightboxImage(lightboxIndex + 1);
+});
 galleryLightbox.addEventListener('click', (event) => {
   if (event.target === galleryLightbox) galleryLightbox.close();
 });
